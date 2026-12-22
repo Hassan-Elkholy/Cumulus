@@ -1,0 +1,23 @@
+{
+  "name": "cumulus-tts",
+  "source": "local_path",
+  "local_path": "/var/lib/gpustack/cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-1.7B-Base/snapshots/fd4b254389122332181a7c3db7f27e918eec64e3",
+  "cluster_id": 1,
+  "backend": "cumulus-omni-custom",
+  "backend_version": "0.31.0rc1",
+  "backend_parameters": ["--omni", "--trust-remote-code"],
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "SPEAKER_SAMPLES_DIR": "/var/lib/gpustack/cumulus/voices",
+    "VLLM_OMNI_SPEAKER_REGISTRATION_POLICY": "immutable",
+    "SPEAKER_MAX_UPLOADED": "1"
+  },
+  "categories": ["text_to_speech"],
+  "replicas": 1,
+  "placement_strategy": "binpack",
+  "gpu_selector": { "gpu_ids": ["<worker>:cuda:<n>"], "gpus_per_replica": 1 },
+  "distributed_inference_across_workers": false,
+  "restart_on_error": true,
+  "enable_model_route": true,
+  "description": "cumulus: the meeting persona's voice. Qwen3-TTS 1.7B Base with one registered voice (\"sky\", cloned from a designed voice; reference in /var/lib/gpustack/cumulus). Voices are immutable."
+}

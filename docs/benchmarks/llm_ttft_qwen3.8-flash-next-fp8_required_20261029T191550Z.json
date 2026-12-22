@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "model": "qwen3.8-flash-next-fp8",
+    "tool_choice": "required",
+    "when": "2026-10-29T19:15:50+00:00",
+    "requests": 12,
+    "errors": 0,
+    "ttfb_ms_p50": 954.2,
+    "ttfb_ms_p90": 1294.3,
+    "first_speech_ms_p50": 1017.3,
+    "first_speech_ms_p90": 1380.1,
+    "valid_tool_args_rate": 1.0,
+    "expected_tool_rate": {
+      "addressed_question": 1.0,
+      "greeting": 0.67,
+      "not_for_you": 1.0,
+      "needs_delegation": 1.0
+    },
+    "stray_content_rate": 0.0
+  },
+  "samples": [
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 954.2,
+      "first_tool_ms": 954.2,
+      "first_speech_ms": 1039.6,
+      "total_ms": 1659.2,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1521,
+      "cached_tokens": null,
+      "completion_tokens": 54,
+      "speech": "Morning Sam, morning Ana. Yeah, I can hear you fine. I'm here.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 1294.3,
+      "first_tool_ms": 1294.3,
+      "first_speech_ms": 1380.1,
+      "total_ms": 1773.0,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1466,
+      "cached_tokens": null,
+      "completion_tokens": 48,
+      "speech": "Hi Sam, hi Ana. Good morning, everyone.",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 989.2,
+      "first_tool_ms": 989.3,
+      "first_speech_ms": null,
+      "total_ms": 1443.3,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1495,
+      "cached_tokens": null,
+      "completion_tokens": 39,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 1238.3,
+      "first_tool_ms": 1238.3,
+      "first_speech_ms": null,
+      "total_ms": 2315.6,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1467,
+      "cached_tokens": null,
+      "completion_tokens": 75,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 941.0,
+      "first_tool_ms": 941.0,
+      "first_speech_ms": 1017.3,
+      "total_ms": 1983.2,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1521,
+      "cached_tokens": null,
+      "completion_tokens": 73,
+      "speech": "Morning Sam, morning Ana. Yeah, I can hear you fine. Yesterday I wrapped up my work on the networking queue cleanup, today I'm picking up the flaky integration tests.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 921.4,
+      "first_tool_ms": 921.5,
+      "first_speech_ms": 1004.2,
+      "total_ms": 1388.6,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1466,
+      "cached_tokens": null,
+      "completion_tokens": 48,
+      "speech": "Hi Sam, hi Ana. Good morning, everyone.",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 977.7,
+      "first_tool_ms": 977.7,
+      "first_speech_ms": null,
+      "total_ms": 1484.1,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1495,
+      "cached_tokens": null,
+      "completion_tokens": 43,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 941.0,
+      "first_tool_ms": 941.0,
+      "first_speech_ms": null,
+      "total_ms": 2415.9,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1467,
+      "cached_tokens": null,
+      "completion_tokens": 103,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 911.5,
+      "first_tool_ms": 911.5,
+      "first_speech_ms": 987.5,
+      "total_ms": 1514.0,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1521,
+      "cached_tokens": null,
+      "completion_tokens": 54,
+      "speech": "Morning Sam, yeah I can hear you fine. Sorry, was just waking up.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 1498.7,
+      "first_tool_ms": 1498.7,
+      "first_speech_ms": null,
+      "total_ms": 2164.2,
+      "tools": [
+        "express"
+      ],
+      "valid": true,
+      "expected_tool_called": false,
+      "content_chars": 0,
+      "prompt_tokens": 1466,
+      "cached_tokens": null,
+      "completion_tokens": 40,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 943.0,
+      "first_tool_ms": 943.0,
+      "first_speech_ms": null,
+      "total_ms": 1453.3,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1495,
+      "cached_tokens": null,
+      "completion_tokens": 44,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 927.0,
+      "first_tool_ms": 927.0,
+      "first_speech_ms": null,
+      "total_ms": 9414.1,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1467,
+      "cached_tokens": null,
+      "completion_tokens": 81,
+      "speech": "",
+      "error": null
+    }
+  ]
+}

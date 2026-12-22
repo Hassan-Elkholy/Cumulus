@@ -1,0 +1,19 @@
+{
+  "backend_name": "cumulus-vllm-custom",
+  "version_configs": {
+    "0.31.0": {
+      "image_name": "vllm/vllm-openai:v0.31.0",
+      "run_command": "{{model_path}} --host {{worker_ip}} --port {{port}} --served-model-name {{model_name}}",
+      "entrypoint": "bash -c 'exec vllm serve \"$@\"' vllm",
+      "custom_framework": "cuda",
+      "env": {}
+    }
+  },
+  "default_version": "0.31.0",
+  "default_backend_param": [],
+  "default_run_command": "{{model_path}} --host {{worker_ip}} --port {{port}} --served-model-name {{model_name}}",
+  "default_entrypoint": "",
+  "description": "cumulus: stock vLLM 0.31 (the same image the voice is built on), for small brain models.",
+  "health_check_path": "/health",
+  "enabled": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@cumulus/inject",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./downsample": "./src/downsample.ts",
+    "./echo": "./src/echo.ts",
+    "./player": "./src/player.ts"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cumulus/avatar": "workspace:*",
+    "@cumulus/protocol": "workspace:*"
+  }
+}

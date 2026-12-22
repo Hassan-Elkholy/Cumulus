@@ -1,0 +1,14 @@
+{
+  "name": "@cumulus/studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cumulus/avatar": "workspace:*",
+    "@cumulus/protocol": "workspace:*"
+  }
+}

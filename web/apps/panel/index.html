@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Meeting control</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1222;
+        --surface: #181c35;
+        --surface-2: #20254a;
+        --line: #2c3263;
+        --text: #e6e9f7;
+        --muted: #98a0c4;
+        --accent: #8fb4ff;
+        --danger: #e5383b;
+        --danger-dark: #b4232a;
+        --ok: #3ddc84;
+        --warn: #ffb703;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, sans-serif; }
+      button, input, select { font: inherit; color: inherit; }
+      button { cursor: pointer; border: 0; border-radius: 10px; min-height: 44px; padding: 8px 16px; font-weight: 600; background: var(--accent); color: #0b1020; }
+      button:disabled { opacity: 0.45; cursor: default; }
+      button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+      input[type="text"], input[type="search"], input[type="password"], select { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+      input[type="range"] { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--accent); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      h1, h2, h3 { margin: 0; }
+      h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+      .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .bar h1 { font-size: 17px; margin-right: auto; }
+      .bar button { min-height: 40px; }
+      .bar .stop-all { background: var(--danger); color: #fff; }
+      .conn { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface); }
+      .conn-ok { color: var(--ok); }
+      .conn-bad { color: #fff; background: var(--danger-dark); }
+
+      main { max-width: 980px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 24px; }
+      .alerts { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; flex-direction: column; gap: 6px; padding: 12px; pointer-events: none; }
+      .alert { pointer-events: auto; display: flex; align-items: flex-start; gap: 10px; max-width: 640px; margin: 0 auto; width: 100%; padding: 10px 14px; border-radius: 10px; background: var(--danger-dark); color: #fff; box-shadow: 0 6px 24px rgb(0 0 0 / 0.5); }
+      .alert span { flex: 1; overflow-wrap: anywhere; }
+      .alert-info { background: var(--surface-2); border: 1px solid var(--line); }
+      .alert-close { min-height: 28px; padding: 0 8px; background: transparent; color: inherit; }
+
+      .gate { max-width: 420px; margin: 10vh auto 0; padding: 20px; border-radius: 14px; background: var(--surface); }
+      .gate:not([hidden]) { display: flex; flex-direction: column; gap: 12px; }
+      .gate-form { display: flex; flex-direction: column; gap: 12px; }
+      #app:not([hidden]) { display: flex; flex-direction: column; gap: 24px; }
+      .gate p { margin: 0; color: var(--muted); }
+      .gate .message { color: var(--warn); }
+
+      .sessions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+      .empty { margin: 0; padding: 16px; border-radius: 12px; background: var(--surface); color: var(--muted); }
+      .card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+      .card-head { display: flex; align-items: flex-start; gap: 10px; }
+      .head-text { flex: 1; min-width: 0; }
+      .title { font-size: 18px; overflow-wrap: anywhere; }
+      .sub, .names, .room-url, .past-sub { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+      .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); white-space: nowrap; }
+      .badge-live { background: #124d2e; color: var(--ok); }
+      .badge-joining, .badge-leaving, .badge-created { background: #5a4300; color: var(--warn); }
+      .status-row { display: flex; align-items: center; gap: 8px; }
+      .people { margin-left: auto; color: var(--muted); }
+      .dot { width: 14px; height: 14px; border-radius: 50%; background: #4a507f; flex: none; }
+      .dot-speaking { background: var(--danger); animation: pulse 0.9s ease-in-out infinite; }
+      .dot-muted { background: var(--warn); }
+      @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgb(229 56 59 / 0.25); } }
+      @media (prefers-reduced-motion: reduce) { .dot-speaking { animation: none; } }
+      .banner { padding: 10px 12px; border-radius: 10px; background: #5a4300; color: var(--warn); display: flex; flex-direction: column; gap: 8px; }
+      .banner .row { align-items: center; }
+      .banner .row span { flex: 2; font-weight: 600; }
+      .banner-error { color: #ff9a9a; font-size: 13px; }
+      .notes-state { font-size: 13px; color: var(--muted); }
+      .notes-state.posted { color: var(--ok); }
+      .notes-state.failed, .notes-state[data-state="failed"] { color: #e66; }
+      .notes-state[data-state="posted"] { color: var(--ok); }
+      .stop { width: 100%; min-height: 72px; font-size: 22px; background: var(--danger); color: #fff; letter-spacing: 0.02em; }
+      .stop:active:not(:disabled) { background: var(--danger-dark); }
+      .row { display: flex; gap: 10px; }
+      .row button { flex: 1; }
+      .eager { display: flex; align-items: center; gap: 10px; }
+      .eager-value { min-width: 2.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+
+      .transcript-wrap { position: relative; }
+      .transcript { height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 8px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; }
+      .transcript:empty::before { content: "Nothing said yet."; color: var(--muted); }
+      .line { display: grid; grid-template-columns: auto auto 1fr; gap: 0 8px; padding: 3px 6px; border-radius: 6px; }
+      .line time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 2px; }
+      .line b { color: var(--accent); font-weight: 600; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .line span { overflow-wrap: anywhere; }
+      .line.self { background: #2a2250; border-left: 3px solid #b79cff; }
+      .line.self b { color: #d0bdff; }
+      .jump { position: absolute; right: 10px; bottom: 10px; min-height: 36px; border-radius: 999px; }
+
+      .debug { font-size: 13px; color: var(--muted); }
+      .debug summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+      .decisions { list-style: none; margin: 4px 0 0; padding: 0; max-height: 180px; overflow-y: auto; }
+      .decisions li { display: flex; gap: 8px; padding: 2px 0; }
+      .decisions li.spoke { color: var(--text); }
+      .decisions .rule { font-family: ui-monospace, monospace; color: var(--accent); }
+      .tasks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      .tasks .task.working strong { color: var(--accent); }
+      .tasks .task.failed strong { color: #e66; }
+      .tasks .result { opacity: 0.8; margin-top: 2px; }
+      .line .unsaid { opacity: 0.55; font-style: italic; text-decoration-thickness: 1px; }
+      .line .cut { color: var(--warn); font-size: 12px; white-space: nowrap; }
+      .speak { background: var(--ok); color: #0b1020; }
+      .home { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: var(--muted); }
+      .home span { flex: 1; }
+      .home select { max-width: 60%; }
+
+      .panel { padding: 14px; border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+      .opts { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+      .seg { display: flex; border: 0; padding: 0; margin: 0; }
+      .seg label { cursor: pointer; }
+      .seg input { position: absolute; opacity: 0; }
+      .seg span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: var(--surface-2); }
+      .seg label:first-child span { border-radius: 10px 0 0 10px; }
+      .seg label:last-child span { border-radius: 0 10px 10px 0; border-left: 0; }
+      .seg input:checked + span { background: var(--accent); color: #0b1020; font-weight: 600; }
+      .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .opts .eager { flex: 1; min-width: 220px; }
+      .hint { margin: 0; color: var(--muted); font-size: 13px; }
+      .rooms { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--line); }
+      .room { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+      .room:last-child { border-bottom: 0; }
+      .room-text { flex: 1; min-width: 0; }
+      .room-name { font-weight: 600; overflow-wrap: anywhere; }
+      .more { padding: 10px; color: var(--muted); }
+      .custom summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; color: var(--muted); }
+      .custom form { display: grid; gap: 10px; grid-template-columns: 1fr; padding-top: 6px; }
+      @media (min-width: 640px) { .custom form { grid-template-columns: 140px 1fr auto; } }
+
+      .history summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; color: var(--muted); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .past-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .past { padding: 10px 12px; border-radius: 10px; background: var(--surface); }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <h1>Meeting control</h1>
+      <span id="conn" class="conn" hidden></span>
+      <button id="stop-all" class="stop-all" type="button" hidden title="Escape does the same">
+        Stop all
+      </button>
+      <button id="sign-out" class="secondary" type="button" hidden>Sign out</button>
+    </header>
+
+    <div id="alerts" class="alerts" role="alert" aria-live="assertive"></div>
+
+    <main>
+      <section id="gate" class="gate" hidden>
+        <h2>Access token</h2>
+        <p>Open the link from <code>cumulus panel-url</code>, or paste the control token.</p>
+        <p id="gate-message" class="message"></p>
+        <form id="gate-form" class="gate-form">
+          <input id="gate-token" type="password" autocomplete="off" placeholder="Control token" required />
+          <button type="submit">Open panel</button>
+        </form>
+      </section>
+
+      <div id="app" hidden>
+        <section aria-labelledby="live-title">
+          <h2 id="live-title">In a meeting now</h2>
+          <div id="sessions" class="sessions"></div>
+          <p id="empty" class="empty">The persona is not in any meeting. Join one below.</p>
+          <div id="home" class="home" hidden>
+            <span id="home-text"></span>
+            <button id="home-toggle" class="secondary" type="button"></button>
+          </div>
+          <div id="brain" class="home" hidden>
+            <span>Brain (answers from the next turn)</span>
+            <select id="brain-use" aria-label="Brain model"></select>
+          </div>
+        </section>
+
+        <section id="join" class="panel" aria-labelledby="join-title">
+          <h2 id="join-title">Join a meeting</h2>
+          <div class="opts">
+            <fieldset class="seg">
+              <legend class="sr">Mode</legend>
+              <label><input type="radio" name="mode" value="meeting" /><span>Meeting</span></label>
+              <label><input type="radio" name="mode" value="resident" checked /><span>Resident</span></label>
+            </fieldset>
+            <label class="eager">
+              <span>Eagerness</span>
+              <input id="join-eagerness" type="range" min="0" max="10" step="0.5" value="2" />
+              <output id="join-eagerness-value" class="eager-value">2</output>
+            </label>
+          </div>
+          <p id="mode-hint" class="hint"></p>
+          <input id="room-filter" type="search" placeholder="Filter rooms by name or URL" autocomplete="off" />
+          <ul id="rooms" class="rooms"></ul>
+          <details class="custom">
+            <summary>Join by URL</summary>
+            <form id="custom-form">
+              <select id="custom-platform" aria-label="Platform"></select>
+              <input id="custom-url" type="text" maxlength="2000" placeholder="A link, or in words: Ana's table" autocomplete="off" required />
+              <button id="custom-join" type="submit">Join</button>
+            </form>
+          </details>
+        </section>
+
+        <details class="history">
+          <summary id="history-summary">History</summary>
+          <ul id="history-list" class="past-list"></ul>
+        </details>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

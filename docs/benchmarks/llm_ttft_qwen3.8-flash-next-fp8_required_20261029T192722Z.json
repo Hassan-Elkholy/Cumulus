@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "model": "qwen3.8-flash-next-fp8",
+    "tool_choice": "required",
+    "when": "2026-10-29T19:27:22+00:00",
+    "requests": 8,
+    "errors": 0,
+    "ttfb_ms_p50": 829.7,
+    "ttfb_ms_p90": 851.4,
+    "first_speech_ms_p50": 954.2,
+    "first_speech_ms_p90": 1013.6,
+    "valid_tool_args_rate": 1.0,
+    "expected_tool_rate": {
+      "addressed_question": 1.0,
+      "greeting": 1.0,
+      "not_for_you": 1.0,
+      "needs_delegation": 1.0
+    },
+    "stray_content_rate": 0.0
+  },
+  "samples": [
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 904.1,
+      "first_tool_ms": 904.1,
+      "first_speech_ms": 1013.6,
+      "total_ms": 1194.6,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1584,
+      "cached_tokens": null,
+      "completion_tokens": 52,
+      "speech": "Morning Sam, morning Ana. Yeah, I can hear you fine, thanks.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 841.3,
+      "first_tool_ms": 841.3,
+      "first_speech_ms": 954.2,
+      "total_ms": 1108.5,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1529,
+      "cached_tokens": null,
+      "completion_tokens": 48,
+      "speech": "Hi Sam, hi Ana... good morning, everyone.",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 829.7,
+      "first_tool_ms": 829.8,
+      "first_speech_ms": null,
+      "total_ms": 1076.3,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1558,
+      "cached_tokens": null,
+      "completion_tokens": 44,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 792.0,
+      "first_tool_ms": 792.0,
+      "first_speech_ms": null,
+      "total_ms": 1383.3,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1530,
+      "cached_tokens": null,
+      "completion_tokens": 85,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 802.0,
+      "first_tool_ms": 802.0,
+      "first_speech_ms": 912.7,
+      "total_ms": 1288.0,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1584,
+      "cached_tokens": null,
+      "completion_tokens": 73,
+      "speech": "Morning Sam, morning Ana. Yeah, I can hear you fine. Yesterday I wrapped up my work on the internal assistant, and today I'm picking up where I left off there.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 803.6,
+      "first_tool_ms": 803.7,
+      "first_speech_ms": 912.2,
+      "total_ms": 1098.6,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1529,
+      "cached_tokens": null,
+      "completion_tokens": 49,
+      "speech": "Hi everyone... thanks, Sam. Good morning, Ana.",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 851.4,
+      "first_tool_ms": 851.4,
+      "first_speech_ms": null,
+      "total_ms": 1119.0,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1558,
+      "cached_tokens": null,
+      "completion_tokens": 44,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 824.1,
+      "first_tool_ms": 824.1,
+      "first_speech_ms": null,
+      "total_ms": 1762.8,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1530,
+      "cached_tokens": null,
+      "completion_tokens": 118,
+      "speech": "",
+      "error": null
+    }
+  ]
+}

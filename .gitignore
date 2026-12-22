@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Web
+node_modules/
+web/**/dist/
+web/**/.vite/
+*.tsbuildinfo
+
+# Local state, secrets and data: never commit
+.env
+*.env
+/secrets.env
+/profiles/
+/recordings/
+*.wav
+*.pcm
+*.onnx
+*.safetensors
+/models/
+/.cumulus/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

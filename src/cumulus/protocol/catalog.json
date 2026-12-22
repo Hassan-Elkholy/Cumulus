@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "base_states": [
+    "idle",
+    "listening",
+    "thinking",
+    "speaking",
+    "raised"
+  ],
+  "emotions": {
+    "neutral": {
+      "description": "calm, default"
+    },
+    "happy": {
+      "description": "warm smile"
+    },
+    "excited": {
+      "description": "big joy, sparkly"
+    },
+    "laughing": {
+      "description": "giggling, eyes squeezed"
+    },
+    "shy": {
+      "description": "bashful, blushing, looks aside"
+    },
+    "curious": {
+      "description": "head tilt, eyes wide"
+    },
+    "surprised": {
+      "description": "wide eyes, small open mouth"
+    },
+    "confused": {
+      "description": "puzzled, tilting and swaying"
+    },
+    "worried": {
+      "description": "small frown, shrinks a little, cooler color"
+    },
+    "sad": {
+      "description": "droopy, dim glow"
+    },
+    "proud": {
+      "description": "puffed up, confident"
+    },
+    "sleepy": {
+      "description": "drowsy, half-closed eyes"
+    },
+    "determined": {
+      "description": "focused, ready to help"
+    }
+  },
+  "tricks": {
+    "nod": {
+      "duration_ms": 900,
+      "description": "small agreeing nod"
+    },
+    "shake": {
+      "duration_ms": 1000,
+      "description": "gentle no"
+    },
+    "bounce": {
+      "duration_ms": 1100,
+      "description": "happy hop"
+    },
+    "wiggle": {
+      "duration_ms": 1000,
+      "description": "playful side wiggle"
+    },
+    "twirl": {
+      "duration_ms": 1700,
+      "description": "full spin"
+    },
+    "puff": {
+      "duration_ms": 1300,
+      "description": "inflate and deflate"
+    },
+    "sparkle": {
+      "duration_ms": 1500,
+      "description": "burst of glints"
+    },
+    "peek": {
+      "duration_ms": 1600,
+      "description": "dip down and peek back up"
+    },
+    "rain": {
+      "duration_ms": 3200,
+      "description": "a little rain cloud drizzle"
+    },
+    "rainbow": {
+      "duration_ms": 3600,
+      "description": "a rainbow arcs behind"
+    },
+    "zap": {
+      "duration_ms": 900,
+      "description": "a tiny lightning flash"
+    },
+    "tilt": {
+      "duration_ms": 1500,
+      "description": "curious head tilt"
+    },
+    "wave": {
+      "duration_ms": 1500,
+      "description": "friendly side-to-side wave"
+    },
+    "evil": {
+      "duration_ms": 12000,
+      "speak_after_ms": 4500,
+      "description": "turn evil for a moment: a tornado spin into storm colors; after it, say one short, silly villain line"
+    }
+  },
+  "emotion_lease_ms": {
+    "default": 6000,
+    "max": 20000
+  },
+  "heartbeat_ms": 2000,
+  "renderer_failsafe_ms": 6000,
+  "palettes": [
+    "violet",
+    "sky",
+    "teal",
+    "midnight",
+    "sunset",
+    "mint",
+    "pearl"
+  ],
+  "default_palette": "violet"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "cumulus-decider-h2o-4b",
+  "source": "huggingface",
+  "huggingface_repo_id": "h2oai/h2o-lightning-4b",
+  "cluster_id": 1,
+  "backend": "cumulus-vllm-custom",
+  "backend_version": "0.31.0",
+  "backend_parameters": [
+    "--gpu-memory-utilization", "0.62",
+    "--max-model-len", "8192",
+    "--max-num-seqs", "16",
+    "--max-logprobs", "64",
+    "--enable-prefix-caching",
+    "--language-model-only"
+  ],
+  "env": { "VLLM_GDN_PREFILL_GRAPH_MAX_TOKENS": "1024" },
+  "categories": ["llm"],
+  "replicas": 1,
+  "placement_strategy": "binpack",
+  "gpu_selector": { "gpu_ids": ["WORKER:cuda:0"], "gpus_per_replica": 1 },
+  "distributed_inference_across_workers": false,
+  "restart_on_error": true,
+  "enable_model_route": true,
+  "description": "cumulus: decision model under test (H2O-Lightning-4B, Apache-2.0), plain OpenAI API; prompts and label log-probabilities are built client side. Shares GPU0 with parakeet-ultra (owner OK 2026-11-09)."
+}

@@ -1,0 +1,56 @@
+# Models fetched by `cumulus models fetch` into models.local.directory.
+# Pinned by immutable URL (tag/commit) AND sha256; a mismatch aborts the fetch.
+# Licenses and obligations: THIRD_PARTY.md.
+
+[models.silero_vad]
+file = "silero_vad.onnx"
+url = "https://raw.githubusercontent.com/snakers4/silero-vad/v6.2.3/src/silero_vad/data/silero_vad.onnx"
+sha256 = "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+license = "MIT"
+
+# pipecat-ai/audience rc2.1: addressee detection ("is this line for the persona?").
+# Hashes from the release's MANIFEST.json. Runtime vendored in src/cumulus/vendor/audience.
+[models.audience_encoder]
+subdir = "audience"
+file = "encoder_fp16.onnx"
+url = "https://huggingface.co/pipecat-ai/audience/resolve/979a299867fffd08093bcfb52ab821f5688c48cd/encoder_fp16.onnx"
+sha256 = "9d71e550b8e497ed1c96dd6992f5133dc2f244fa708367cc5d024478a11ef7e2"
+license = "Apache-2.0"
+
+[models.audience_head]
+subdir = "audience"
+file = "head_fp16.onnx"
+url = "https://huggingface.co/pipecat-ai/audience/resolve/979a299867fffd08093bcfb52ab821f5688c48cd/head_fp16.onnx"
+sha256 = "78361e61605406bb0d8c13de148847684e55724fe183f24a713df2c4cee18655"
+license = "Apache-2.0"
+
+[models.audience_tokenizer]
+subdir = "audience"
+file = "tokenizer.json"
+url = "https://huggingface.co/pipecat-ai/audience/resolve/979a299867fffd08093bcfb52ab821f5688c48cd/tokenizer.json"
+sha256 = "82d1ca5ef2019321c91a01b78653345e6fe8ef25a38b7d83f7857c380649c7cf"
+license = "Apache-2.0"
+
+[models.audience_config]
+subdir = "audience"
+file = "config.json"
+url = "https://huggingface.co/pipecat-ai/audience/resolve/979a299867fffd08093bcfb52ab821f5688c48cd/config.json"
+sha256 = "91460ca6cff39af841f0cf6396aacd834b5acc81d485d1daa7a767d04471cbfd"
+license = "Apache-2.0"
+
+# pipecat-ai/smart-turn v3.2 (CPU, int8): end-of-turn detection. BSD-2-Clause.
+[models.smart_turn]
+subdir = "smart-turn"
+file = "smart-turn-v3.2-cpu.onnx"
+url = "https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/smart-turn-v3.2-cpu.onnx"
+sha256 = "2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f"
+license = "BSD-2-Clause"
+
+# WeSpeaker CAM++ (VoxCeleb, large-margin): speaker embeddings for voiceprints (opt-in).
+# Weights Apache-2.0 per the model card; trained on VoxCeleb (CC-BY-4.0 dataset).
+[models.speaker_campplus]
+subdir = "voices"
+file = "voxceleb_CAM++_LM.onnx"
+url = "https://huggingface.co/Wespeaker/wespeaker-voxceleb-campplus-LM/resolve/c5e01c6fcffcce160861e7e79782828320192b5c/voxceleb_CAM++_LM.onnx"
+sha256 = "1068e4ac3a76bb9c769e6816ef30bf89363f6e966f1d938210cb8ed4038f8e93"
+license = "Apache-2.0"

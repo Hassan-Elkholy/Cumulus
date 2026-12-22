@@ -1,0 +1,19 @@
+{
+  "backend_name": "cumulus-omni-custom",
+  "version_configs": {
+    "0.31.0rc1": {
+      "image_name": "local/vllm-omni-tts:0.31.0rc1",
+      "run_command": "{{model_path}} --host {{worker_ip}} --port {{port}} --served-model-name {{model_name}}",
+      "entrypoint": "bash -c 'exec vllm serve \"$@\"' vllm",
+      "custom_framework": "cuda",
+      "env": {}
+    }
+  },
+  "default_version": "0.31.0rc1",
+  "default_backend_param": [],
+  "default_run_command": "{{model_path}} --host {{worker_ip}} --port {{port}} --served-model-name {{model_name}}",
+  "default_entrypoint": "",
+  "description": "cumulus: vLLM-Omni 0.31.0rc1 on vLLM 0.31 (Qwen3-TTS). Image built on the GPU worker from deploy/gpustack/omni.Dockerfile.",
+  "health_check_path": "/health",
+  "enabled": true
+}

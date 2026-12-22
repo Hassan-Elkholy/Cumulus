@@ -1,0 +1,129 @@
+# Service configuration. Secrets are referenced by NAME only; their values live
+# in secrets.env (mode 0600) or the environment. See ARCHITECTURE.md §7.
+
+# state_dir: ~/.local/state/cumulus        # browser profiles, schedules
+# secrets_file: ~/.config/cumulus/secrets.env
+# persona_file: ~/.config/cumulus/persona.yaml
+log_level: INFO
+
+endpoints:
+  gpu:
+    base_url: https://gpustack.example.internal/v1   # any OpenAI-compatible server
+    api_key_secret: GPUSTACK_API_KEY
+
+models:
+  brain:
+    endpoint: gpu
+    model: qwen3.8-flash-next-fp8
+    disable_thinking: true
+    # priority: -10   # only if the server runs vLLM with --scheduling-policy priority
+    # listen: true    # follow the meeting: quietly delegate or react when nobody talks to it
+    # listen_min_gap_s: 20
+    # Other models to switch to while it runs (panel "Brain", PATCH /v1/brain):
+    # unset fields keep the values above; priority is never inherited.
+    # options:
+    #   minicpm: {model: cumulus-brain-minicpm5-2b}
+    #   k2h:
+    #     model: cumulus-brain-k2h-3b
+    #     disable_thinking: false
+    #     temperature: 1.0
+    #     extra_body: {chat_template_kwargs: {reasoning_effort: low}}
+    # use: main   # which one it starts with
+  stt:
+    endpoint: gpu
+    model: parakeet-ultra
+  tts:
+    kind: tone        # beeps until a voice model is deployed; then: kind: http
+    # endpoint: gpu
+    # model: cumulus-tts    # see deploy/gpustack/README.md
+    # voice: sky
+    sample_rate: 24000
+  # Quick yes/no and pick-one calls (ADR-0007): is a line English, a goodbye, a
+  # backchannel or an interruption, should it answer an unnamed line. One token from
+  # any OpenAI-compatible model; a big model that thinks needs format chatml-nothink.
+  # Measure yours with bench/decider_bakeoff.py. Optional (word lists otherwise).
+  # decider:
+  #   endpoint: gpu
+  #   model: qwen3.8-flash-next-fp8
+  #   format: chatml-nothink   # h2o | jevk5 | plumb | mapika | generic | chatml-nothink
+  #   timeout_s: 1.5
+  # decider_fallback:          # asked when the first is slow or down
+  #   endpoint: gpu
+  #   model: cumulus-decider-h2o-4b
+  #   format: h2o
+  local:
+    vad: silero       # `cumulus models fetch` first; "energy" needs no model
+    # addressee: audience   # "is this line for the persona?" (fetch first; opt-in)
+    # turn_detector: smart_turn   # a mid-sentence pause isn't the end of a turn (fetch first)
+
+control:
+  bind: 127.0.0.1     # keep it local; reach the panel through an SSH tunnel or a TLS proxy
+  port: 8765
+  max_sessions: 3
+
+# The main agent (optional; docs/integration/main-agent.md): who the persona is
+# (briefing), delegated work, meeting notes. Secrets: CUMULUS_AGENT_TOKEN (the
+# agent checks it) and CUMULUS_AGENT_CALLBACK_TOKEN (the agent sends it back).
+# agent:
+#   base_url: http://127.0.0.1:5001            # the main agent
+#   callback_base_url: http://127.0.0.1:8765   # this service, as the agent reaches it
+
+# Rooms the control panel offers to join (`cumulus panel-url` prints the panel link).
+rooms:
+  # - name: Daily scrum
+  #   platform: tandem
+  #   url: https://app.tandem.chat/...     # the room link
+
+presence:
+  join_grace_s: 600    # scheduled join into an empty room: wait this long
+  empty_grace_s: 120   # everyone left: leave after this long
+  max_duration_s: 3600
+
+# A room the persona lives in all day (a team room, or a table to hang out at):
+# it sits there, goes off to scheduled meetings, and comes back afterwards.
+# home:
+#   platform: tandem
+#   url: "https://tandem.chat/app/web?table"   # a new team table; or ?room=<room name>
+#   name: Team table
+#   away_when_asked_s: 1800   # told to leave by someone there: back after this long
+
+# Talking over the persona pauses its voice; the words decide what happens next.
+# Noise and "mm-hm" resume it, "wait"/"stop" or a line for it stop it.
+interruptions:
+  pause_after_s: 1.2    # talked over this long before the voice pauses (panel: live)
+  resume_after_s: 1.5   # quiet this long after a pause: carry on
+  min_words: 3          # fewer words (not for it): just a reaction
+  side_talk: yield      # someone starts their own conversation over it: yield | resume
+  # backchannels: [yeah, ok, mm-hm, ...]   # defaults cover English
+  # stop_phrases: [stop, wait, hold on, ...]
+
+platforms:
+  tandem:
+    allowed_hosts: ["tandem.chat", "*.tandem.chat"]
+    username_secret: TANDEM_USERNAME
+    password_secret: TANDEM_PASSWORD
+    # selectors: {}    # see docs/platforms/tandem.md
+  # mock:              # the test meeting app (web/apps/mock-meeting), local only
+  #   allowed_hosts: ["127.0.0.1", "localhost"]
+
+diagnostics:
+  decision_log: "off"   # "evidence": gate scores only; "full": adds the judged transcript (sensitive)
+  retention_days: 14
+
+# Voiceprints: recognise voices from earlier meetings, so lines get a name when the
+# platform can't say who spoke. Learned only under names the meeting vouches for
+# (one other person in the call, the speaking indicator). Biometric data: off by
+# default, kept in state_dir/voices.json, listed with GET /v1/voices and forgotten
+# with DELETE /v1/voices/{name}. Needs `cumulus models fetch` (speaker_campplus).
+voices:
+  enabled: false
+  # same_min: 0.55      # cosine similarity for "sounds like"
+  # margin: 0.05        # and this much better than the next-best voice
+
+schedules:
+  # - name: daily-scrum
+  #   days: [mon, tue, wed, thu, fri]
+  #   time: "09:58"
+  #   tz: Europe/Brussels
+  #   platform: tandem
+  #   target: https://app.tandem.chat/...   # your room link

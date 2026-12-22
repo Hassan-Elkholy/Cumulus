@@ -1,0 +1,24 @@
+# Bare-metal unit for the meeting service (see docs/guides/deploy.md).
+# Install: copy to /etc/systemd/system/, adjust User and WorkingDirectory, then
+#   systemctl daemon-reload && systemctl enable --now cumulus
+[Unit]
+Description=cumulus meeting persona service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cumulus
+WorkingDirectory=/opt/cumulus
+ExecStart=/opt/cumulus/.venv/bin/cumulus serve
+Restart=on-failure
+RestartSec=5
+# Leave a meeting cleanly on stop.
+KillSignal=SIGINT
+TimeoutStopSec=30
+NoNewPrivileges=true
+# Chrome writes caches under the user's home, so only the system is read-only.
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

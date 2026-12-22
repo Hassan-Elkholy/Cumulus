@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://127.0.0.1:5180/?quality=low",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "when": "2026-10-29T19:01:51+00:00",
+    "fps_min": 32.9,
+    "fps_mean": 35.6,
+    "frame_ms_mean": 0.36
+  },
+  {
+    "url": "http://127.0.0.1:5180/?quality=low&state=speaking&talk=1",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "when": "2026-10-29T19:01:59+00:00",
+    "fps_min": 33.9,
+    "fps_mean": 34.7,
+    "frame_ms_mean": 0.37
+  },
+  {
+    "url": "http://127.0.0.1:5180/?quality=high",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "when": "2026-10-29T19:02:09+00:00",
+    "fps_min": 14.3,
+    "fps_mean": 17.7,
+    "frame_ms_mean": 0.51
+  }
+]

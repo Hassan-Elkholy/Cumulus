@@ -1,0 +1,14 @@
+{
+  "name": "@cumulus/local-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cumulus/avatar": "workspace:*",
+    "@cumulus/inject": "workspace:*",
+    "@cumulus/protocol": "workspace:*"
+  }
+}

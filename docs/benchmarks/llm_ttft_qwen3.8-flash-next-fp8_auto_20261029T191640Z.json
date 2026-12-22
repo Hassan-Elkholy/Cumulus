@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "model": "qwen3.8-flash-next-fp8",
+    "tool_choice": "auto",
+    "when": "2026-10-29T19:16:40+00:00",
+    "requests": 12,
+    "errors": 0,
+    "ttfb_ms_p50": 939.9,
+    "ttfb_ms_p90": 1406.9,
+    "first_speech_ms_p50": 1132.4,
+    "first_speech_ms_p90": 1711.1,
+    "valid_tool_args_rate": 1.0,
+    "expected_tool_rate": {
+      "addressed_question": 1.0,
+      "greeting": 1.0,
+      "not_for_you": 1.0,
+      "needs_delegation": 1.0
+    },
+    "stray_content_rate": 0.0
+  },
+  "samples": [
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 996.8,
+      "first_tool_ms": 996.9,
+      "first_speech_ms": 1082.6,
+      "total_ms": 1980.1,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1521,
+      "cached_tokens": null,
+      "completion_tokens": 66,
+      "speech": "Morning Sam, yes I can hear you fine. Yesterday I wrapped up the network timeout fix, today I'm picking up the flaky test cleanup.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 1625.7,
+      "first_tool_ms": 1625.7,
+      "first_speech_ms": 1711.1,
+      "total_ms": 2106.3,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1466,
+      "cached_tokens": null,
+      "completion_tokens": 48,
+      "speech": "Hi Sam, hi Ana. Good morning, everyone.",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 939.9,
+      "first_tool_ms": 939.9,
+      "first_speech_ms": null,
+      "total_ms": 988.8,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1495,
+      "cached_tokens": null,
+      "completion_tokens": 16,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 898.3,
+      "first_tool_ms": 898.3,
+      "first_speech_ms": null,
+      "total_ms": 14909.9,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1467,
+      "cached_tokens": null,
+      "completion_tokens": 92,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 1406.9,
+      "first_tool_ms": 1406.9,
+      "first_speech_ms": 1495.3,
+      "total_ms": 2166.3,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1521,
+      "cached_tokens": null,
+      "completion_tokens": 56,
+      "speech": "Morning Sam, yes I can hear you fine. Sorry, didn't want to cut in.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 881.4,
+      "first_tool_ms": 881.4,
+      "first_speech_ms": 969.2,
+      "total_ms": 1424.3,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1466,
+      "cached_tokens": null,
+      "completion_tokens": 48,
+      "speech": "Hi Sam, hi Ana. Good morning, everyone.",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 924.3,
+      "first_tool_ms": 924.4,
+      "first_speech_ms": null,
+      "total_ms": 972.6,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1495,
+      "cached_tokens": null,
+      "completion_tokens": 16,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 879.5,
+      "first_tool_ms": 879.6,
+      "first_speech_ms": null,
+      "total_ms": 2468.5,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1467,
+      "cached_tokens": null,
+      "completion_tokens": 90,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "addressed_question",
+      "ttfb_ms": 1047.6,
+      "first_tool_ms": 1047.7,
+      "first_speech_ms": 1132.4,
+      "total_ms": 2162.5,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1521,
+      "cached_tokens": null,
+      "completion_tokens": 70,
+      "speech": "Morning Sam, morning Ana. Yeah, I can hear you fine. Yesterday I wrapped up the network flake fix, today I'm picking up the storage alert cleanup.",
+      "error": null
+    },
+    {
+      "scenario": "greeting",
+      "ttfb_ms": 890.5,
+      "first_tool_ms": 890.5,
+      "first_speech_ms": 974.2,
+      "total_ms": 1749.9,
+      "tools": [
+        "speak"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1466,
+      "cached_tokens": null,
+      "completion_tokens": 58,
+      "speech": "Oh, hi everyone. Good morning, Sam, hi Ana. A little quiet start today, huh?",
+      "error": null
+    },
+    {
+      "scenario": "not_for_you",
+      "ttfb_ms": 978.9,
+      "first_tool_ms": 978.9,
+      "first_speech_ms": null,
+      "total_ms": 1028.3,
+      "tools": [
+        "stay_silent"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1495,
+      "cached_tokens": null,
+      "completion_tokens": 16,
+      "speech": "",
+      "error": null
+    },
+    {
+      "scenario": "needs_delegation",
+      "ttfb_ms": 894.8,
+      "first_tool_ms": 894.8,
+      "first_speech_ms": null,
+      "total_ms": 2232.6,
+      "tools": [
+        "delegate"
+      ],
+      "valid": true,
+      "expected_tool_called": true,
+      "content_chars": 0,
+      "prompt_tokens": 1467,
+      "cached_tokens": null,
+      "completion_tokens": 92,
+      "speech": "",
+      "error": null
+    }
+  ]
+}

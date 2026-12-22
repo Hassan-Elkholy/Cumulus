@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mock Meeting</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 16px; background: #f4f6fb; }
+      #lobby, #room { display: none; }
+      body[data-view="lobby"] #lobby, body[data-view="room"] #room { display: block; }
+      .tiles { display: flex; gap: 12px; margin: 12px 0; }
+      video { width: 320px; height: 240px; background: #222; border-radius: 8px; }
+      li.speaking { font-weight: 700; color: #0a7; }
+    </style>
+  </head>
+  <body data-view="lobby">
+    <section id="lobby">
+      <h1>Mock Meeting</h1>
+      <label>Your name <input id="name" value="" /></label>
+      <button id="join" type="button">Join meeting</button>
+    </section>
+    <section id="room">
+      <h2 id="room-title">Room</h2>
+      <div class="tiles"><video id="self" autoplay muted playsinline></video></div>
+      <ul id="participants"></ul>
+      <button id="leave" type="button">Leave</button>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
